@@ -1,0 +1,83 @@
+/* Quire Theme: Lexicon & Plate
+   Warm uncoated archival paper (#FAF9F5), engraving ink (#141413),
+   and color strictly quarantined inside bordered specimen plates. */
+
+:root {
+  --bg: #faf9f5;
+  --surface: #faf9f5;
+  --rail: #f2f0e9;
+  --inspector: #f6f4ed;
+  --row-hover: #eeebe1;
+  --row-selected: #e7e3d6;
+
+  --border: #dad5c7;
+  --border-strong: #b7b09d;
+
+  --text: #141413;
+  --muted: #4b4942;
+  --faint: #67645b;
+
+  --accent: #141413;
+  --accent-ink: #faf9f5;
+  --accent-subtle: #e7e3d6;
+
+  --state-synced: #15803d;
+  --state-local: #9a4a06;
+  --state-local-bg: #fef3c7;
+  --state-blocked: #b91c1c;
+  --state-blocked-bg: #fee2e2;
+
+  --hl-yellow: rgba(217, 119, 6, 0.22);
+  --hl-green: rgba(21, 128, 61, 0.18);
+  --hl-blue: rgba(29, 78, 216, 0.16);
+
+  --plate-vermilion: #b91c1c;
+  --plate-emerald: #15803d;
+  --plate-ultramarine: #1d4ed8;
+  --plate-ochre: #9a4a06;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: Charter, "Iowan Old Style", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius: 4px;
+  --radius-sm: 3px;
+  --shadow-popover: 0 10px 26px rgba(20, 20, 19, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #151411;
+  --surface: #181714;
+  --rail: #12110e;
+  --inspector: #1b1a16;
+  --row-hover: #24221d;
+  --row-selected: #2c2922;
+
+  --border: #2e2b24;
+  --border-strong: #464137;
+
+  --text: #f0ede4;
+  --muted: #b0aa9b;
+  --faint: #8e887a;
+
+  --accent: #f0ede4;
+  --accent-ink: #151411;
+  --accent-subtle: #2c2922;
+
+  --state-synced: #4ade80;
+  --state-local: #fbbf24;
+  --state-local-bg: rgba(251, 191, 36, 0.14);
+  --state-blocked: #f87171;
+  --state-blocked-bg: rgba(248, 113, 113, 0.14);
+
+  --hl-yellow: rgba(251, 191, 36, 0.24);
+  --hl-green: rgba(74, 222, 128, 0.2);
+  --hl-blue: rgba(96, 165, 250, 0.22);
+
+  --plate-vermilion: #f87171;
+  --plate-emerald: #4ade80;
+  --plate-ultramarine: #60a5fa;
+  --plate-ochre: #fbbf24;
+
+  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.55);
+}

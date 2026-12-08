@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quire — Visual Direction Studio</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --border: #dfe3e8;
+      --border-strong: #c2c8d1;
+      --text: #11141a;
+      --muted: #4b5563;
+      --accent: #146c43;
+      --accent-ink: #ffffff;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1015;
+      --surface: #141920;
+      --border: #232a35;
+      --border-strong: #364152;
+      --text: #eef1f6;
+      --muted: #9ca7b8;
+      --accent: #34d399;
+      --accent-ink: #072217;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: rgba(20, 108, 67, 0.2); color: var(--text); }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .studio-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .studio-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .studio-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .studio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .seg {
+      display: inline-flex;
+      padding: 2px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+    }
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .seg-btn:active { transform: scale(0.97); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms ease-out, border-color 140ms ease-out, transform 120ms ease-out;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--bg); }
+    .btn:active { transform: scale(0.97); }
+    .grid-view {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding: 20px 24px 32px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    .direction-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .direction-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .direction-name {
+      margin: 0 0 3px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .direction-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .direction-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+    }
+    .frame-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .frame-stage iframe {
+      width: 1440px;
+      height: 900px;
+      border: none;
+      transform-origin: top left;
+      display: block;
+    }
+    .single-view {
+      display: none;
+      flex-direction: column;
+      height: calc(100vh - 57px);
+    }
+    .single-view.is-active { display: flex; }
+    .grid-view.is-hidden { display: none; }
+    .single-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 24px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .single-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+    @media (max-width: 1040px) {
+      .grid-view { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .seg-btn { transition: none; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-title-group">
+      <h1 class="studio-title">Quire — Visual Direction Prototypes</h1>
+      <span class="studio-sub">Interactive HTML/CSS previews. Click inside any workspace to test Library, PDF Reader, Export Rules, PolicyScope, AI, and ⌘K.</span>
+    </div>
+    <div class="studio-controls">
+      <div class="seg" role="group" aria-label="Layout mode">
+        <button class="seg-btn is-active" id="mode-grid">2×2 Compare</button>
+        <button class="seg-btn" id="mode-single">Full-Screen Switcher</button>
+      </div>
+      <button class="btn" id="sync-theme">Toggle Dark / Light</button>
+    </div>
+  </header>
+
+  <section class="grid-view" id="grid-view"></section>
+
+  <section class="single-view" id="single-view">
+    <div class="single-bar">
+      <div class="seg" id="single-tabs"></div>
+      <a class="btn" id="single-open-tab" href="./proof-sheet.html" target="_blank" rel="noopener">Open in Dedicated Tab</a>
+    </div>
+    <iframe class="single-frame" id="single-iframe" src="./proof-sheet.html" title="Active Quire Direction"></iframe>
+  </section>
+
+  <script>
+    (function () {
+      const DIRECTIONS = [
+        {
+          id: "proof-sheet",
+          name: "Proof Sheet (Recommended Lead)",
+          file: "./proof-sheet.html",
+          desc: "Silver-stone rail, bright white galley, deep pine accent, and always-live Export Proof Margin with stripped-field ledger.",
+          swatches: ["#eef0f3", "#ffffff", "#111318", "#146c43", "#9a4a06"]
+        },
+        {
+          id: "archival-monograph",
+          name: "Archival Monograph",
+          file: "./archival-monograph.html",
+          desc: "Cool architectural slate rail, crisp cobalt accent, and pinned inline policy & copy strip in the inspector header.",
+          swatches: ["#eceff4", "#ffffff", "#111622", "#1d4ed8", "#15803d"]
+        },
+        {
+          id: "lexicon-plate",
+          name: "Lexicon & Plate",
+          file: "./lexicon-plate.html",
+          desc: "Warm uncoated paper, live top-bar Guide Words, and color quarantined strictly inside bordered policy & export plates.",
+          swatches: ["#f2f0e9", "#faf9f5", "#141413", "#15803d", "#b91c1c"]
+        },
+        {
+          id: "monochrome-canon",
+          name: "Monochrome Canon",
+          file: "./monochrome-canon.html",
+          desc: "Pure neutral scale with surgical near-black primary fills, hairline ghost controls, and paired metadata/proof layout.",
+          swatches: ["#f3f3f3", "#ffffff", "#111111", "#525252", "#b91c1c"]
+        }
+      ];
+
+      let dark = false;
+      let activeId = "proof-sheet";
+
+      const gridEl = document.getElementById("grid-view");
+      const singleEl = document.getElementById("single-view");
+      const singleTabsEl = document.getElementById("single-tabs");
+      const singleIframe = document.getElementById("single-iframe");
+      const singleOpenTab = document.getElementById("single-open-tab");
+
+      function srcWithTheme(file) {
+        return dark ? file + "?theme=dark" : file;
+      }
+
+      function renderGrid() {
+        gridEl.innerHTML = DIRECTIONS.map((d) => `
+          <article class="direction-panel">
+            <div class="direction-head">
+              <div>
+                <h2 class="direction-name">${d.name}</h2>
+                <p class="direction-desc">${d.desc}</p>
+              </div>
+              <div class="direction-meta">
+                <div class="swatches" aria-label="Color palette">
+                  ${d.swatches.map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join("")}
+                </div>
+                <a class="btn" href="${srcWithTheme(d.file)}">Open Full</a>
+              </div>
+            </div>
+            <div class="frame-stage">
+              <iframe src="${srcWithTheme(d.file)}" title="${d.name}" loading="lazy"></iframe>
+            </div>
+          </article>
+        `).join("");
+        scaleIframes();
+      }
+
+      function renderSingleTabs() {
+        singleTabsEl.innerHTML = DIRECTIONS.map((d) => `
+          <button class="seg-btn ${d.id === activeId ? "is-active" : ""}" data-dir="${d.id}">${d.name.replace(" (Recommended Lead)", "")}</button>
+        `).join("");
+        const current = DIRECTIONS.find((d) => d.id === activeId);
+        singleIframe.src = srcWithTheme(current.file);
+        singleOpenTab.href = srcWithTheme(current.file);
+        singleTabsEl.querySelectorAll("[data-dir]").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeId = b.getAttribute("data-dir");
+            renderSingleTabs();
+          });
+        });
+      }
+
+      function scaleIframes() {
+        document.querySelectorAll(".frame-stage").forEach((stage) => {
+          const iframe = stage.querySelector("iframe");
+          const w = stage.clientWidth;
+          if (!w) return;
+          const scale = w / 1440;
+          iframe.style.transform = `scale(${scale})`;
+        });
+      }
+
+      document.getElementById("mode-grid").addEventListener("click", (e) => {
+        e.currentTarget.classList.add("is-active");
+        document.getElementById("mode-single").classList.remove("is-active");
+        gridEl.classList.remove("is-hidden");
+        singleEl.classList.remove("is-active");
+        scaleIframes();
+      });
+
+      document.getElementById("mode-single").addEventListener("click", (e) => {
+        e.currentTarget.classList.add("is-active");
+        document.getElementById("mode-grid").classList.remove("is-active");
+        gridEl.classList.add("is-hidden");
+        singleEl.classList.add("is-active");
+        renderSingleTabs();
+      });
+
+      document.getElementById("sync-theme").addEventListener("click", () => {
+        dark = !dark;
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+        renderGrid();
+        if (singleEl.classList.contains("is-active")) renderSingleTabs();
+      });
+
+      window.addEventListener("resize", scaleIframes);
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

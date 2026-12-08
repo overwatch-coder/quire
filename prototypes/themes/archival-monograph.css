@@ -1,0 +1,83 @@
+/* Quire Theme: Archival Monograph
+   Architectural cool slate rail (#ECEFF4), crisp white surface (#FFFFFF),
+   deep navy ink (#111622), and cobalt accent (#1D4ED8). */
+
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --rail: #eceff4;
+  --inspector: #f9fafc;
+  --row-hover: #f2f5fa;
+  --row-selected: #e9effd;
+
+  --border: #dfe4ec;
+  --border-strong: #c5cedb;
+
+  --text: #111622;
+  --muted: #475467;
+  --faint: #667085;
+
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-subtle: #e8efff;
+
+  --state-synced: #15803d;
+  --state-local: #9a4a06;
+  --state-local-bg: #fef3c7;
+  --state-blocked: #b91c1c;
+  --state-blocked-bg: #fee2e2;
+
+  --hl-yellow: rgba(250, 204, 21, 0.36);
+  --hl-green: rgba(21, 128, 61, 0.18);
+  --hl-blue: rgba(29, 78, 216, 0.16);
+
+  --plate-vermilion: #b91c1c;
+  --plate-emerald: #15803d;
+  --plate-ultramarine: #1d4ed8;
+  --plate-ochre: #9a4a06;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius: 8px;
+  --radius-sm: 5px;
+  --shadow-popover: 0 12px 30px rgba(17, 22, 34, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #0e1117;
+  --surface: #131821;
+  --rail: #0c0f15;
+  --inspector: #11161f;
+  --row-hover: #19212d;
+  --row-selected: #17243d;
+
+  --border: #232b3a;
+  --border-strong: #323e54;
+
+  --text: #edf1f7;
+  --muted: #9aa7bd;
+  --faint: #79879d;
+
+  --accent: #60a5fa;
+  --accent-ink: #081529;
+  --accent-subtle: rgba(96, 165, 250, 0.15);
+
+  --state-synced: #4ade80;
+  --state-local: #fbbf24;
+  --state-local-bg: rgba(251, 191, 36, 0.14);
+  --state-blocked: #f87171;
+  --state-blocked-bg: rgba(248, 113, 113, 0.14);
+
+  --hl-yellow: rgba(250, 204, 21, 0.24);
+  --hl-green: rgba(74, 222, 128, 0.2);
+  --hl-blue: rgba(96, 165, 250, 0.24);
+
+  --plate-vermilion: #f87171;
+  --plate-emerald: #4ade80;
+  --plate-ultramarine: #60a5fa;
+  --plate-ochre: #fbbf24;
+
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.5);
+}

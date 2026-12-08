@@ -1,0 +1,73 @@
+/* Quire Theme: Proof Sheet (Locked)
+   Cool silver-stone navigation rail, bright galley white list, soft inspector,
+   obsidian ink, and deep pine accent (#146C43). */
+
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --rail: #eef0f3;
+  --inspector: #f8f9fa;
+  --row-hover: #f3f5f7;
+  --row-selected: #eaf4ee;
+
+  --border: #dde2e7;
+  --border-strong: #c5cdd6;
+
+  --text: #111318;
+  --muted: #4b5563;
+  --faint: #647082;
+
+  --accent: #146c43;
+  --accent-ink: #ffffff;
+  --accent-subtle: #e6f3ec;
+
+  --state-synced: #146c43;
+  --state-local: #9a4a06;
+  --state-local-bg: #fef3c7;
+  --state-blocked: #b91c1c;
+  --state-blocked-bg: #fee2e2;
+
+  --hl-yellow: rgba(250, 204, 21, 0.38);
+  --hl-green: rgba(20, 108, 67, 0.2);
+  --hl-blue: rgba(29, 78, 216, 0.18);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius: 8px;
+  --radius-sm: 5px;
+  --shadow-popover: 0 10px 28px rgba(17, 19, 24, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1317;
+  --surface: #14191f;
+  --rail: #0f1317;
+  --inspector: #11161b;
+  --row-hover: #1b222a;
+  --row-selected: #132a20;
+
+  --border: #232b34;
+  --border-strong: #323e4b;
+
+  --text: #eef1f5;
+  --muted: #9ca8b8;
+  --faint: #7d8999;
+
+  --accent: #34d399;
+  --accent-ink: #072217;
+  --accent-subtle: rgba(52, 211, 153, 0.14);
+
+  --state-synced: #34d399;
+  --state-local: #fbbf24;
+  --state-local-bg: rgba(251, 191, 36, 0.14);
+  --state-blocked: #f87171;
+  --state-blocked-bg: rgba(248, 113, 113, 0.14);
+
+  --hl-yellow: rgba(250, 204, 21, 0.25);
+  --hl-green: rgba(52, 211, 153, 0.22);
+  --hl-blue: rgba(96, 165, 250, 0.22);
+
+  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,13 @@
+{
+  "name": "quire-workspace",
+  "private": true,
+  "scripts": {
+    "dev:server": "cargo run -p quire-local-server",
+    "dev:web": "pnpm --filter quire-web dev",
+    "build:web": "pnpm --filter quire-web build",
+    "typecheck": "pnpm --filter @quire/ui run typecheck && pnpm --filter quire-web run typecheck && pnpm --filter quire-sync-server run typecheck",
+    "test:rust": "cargo test --workspace",
+    "test:sync": "pnpm --filter quire-sync-server run typecheck && pnpm --filter quire-sync-server test",
+    "test": "pnpm run test:rust && pnpm run test:sync && pnpm run typecheck && pnpm run build:web"
+  }
+}

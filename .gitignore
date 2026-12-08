@@ -1,0 +1,24 @@
+# Build artifacts
+target/
+dist/
+node_modules/
+.wrangler/
+.cloudflare/
+.local-data/
+quire-data/
+*.sqlite*
+
+# Environment & secrets
+.env
+.env.*
+
+# Impeccable runtime & local machine files (never blanket-ignore .impeccable/)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+.impeccable/critique/
+
+# OS & editor
+.DS_Store
+*.swp

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T12:08:00Z",
+  "title": "Design System: Quire",
+  "extensions": {
+    "colorMeta": {
+      "pine-accent": {
+        "role": "primary",
+        "displayName": "Deep Pine",
+        "canonical": "#146c43",
+        "tonalRamp": ["#072217", "#0d3d27", "#146c43", "#1d8a57", "#34d399", "#7ae4bb", "#c2f3df", "#e6f3ec"]
+      },
+      "silver-stone": {
+        "role": "neutral",
+        "displayName": "Silver Stone",
+        "canonical": "#eef0f3",
+        "tonalRamp": ["#0f1317", "#1b222a", "#323e4b", "#647082", "#9ca8b8", "#c5cdd6", "#dde2e7", "#eef0f3"]
+      },
+      "galley-white": {
+        "role": "neutral",
+        "displayName": "Galley White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#111318", "#232b34", "#4b5563", "#8892a0", "#c5cdd6", "#eef0f3", "#f8f9fa", "#ffffff"]
+      },
+      "amber-local": {
+        "role": "warning",
+        "displayName": "Amber Local",
+        "canonical": "#9a4a06",
+        "tonalRamp": ["#451a03", "#78350f", "#9a4a06", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fef3c7"]
+      },
+      "crimson-blocked": {
+        "role": "danger",
+        "displayName": "Crimson Blocked",
+        "canonical": "#b91c1c",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fee2e2"]
+      }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Pane & Inspector Title", "purpose": "Workspace section heads and selected paper titles." },
+      "body": { "displayName": "Workspace Body", "purpose": "Dense table cells and reader prose (68ch max)." },
+      "label": { "displayName": "UI Label", "purpose": "Sentence-case column headers and field labels." },
+      "mono": { "displayName": "Citekey & Proof Mono", "purpose": "Citekeys, DOIs, ports, and live BibTeX/CSL output." }
+    },
+    "shadows": [
+      { "name": "popover-overlay", "value": "0 10px 28px rgba(17, 19, 24, 0.12)", "purpose": "Centered ⌘K command palette dialog only." }
+    ],
+    "motion": [
+      { "name": "ease-out-ui", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "140ms transitions for button hover, press scale(0.97), and border focus." },
+      { "name": "keyboard-instant", "value": "0ms", "purpose": "Zero animation latency on ⌘K command palette open/close." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1080px" },
+      { "name": "mobile", "value": "820px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary commit actions like Save to Quire, Import Read-Only, or Download Export.",
+      "html": "<button class=\"ds-btn-primary\">Save to Quire</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 10px; border-radius: var(--radius-sm, 5px); border: 1px solid var(--accent, #146c43); background: var(--accent, #146c43); color: var(--accent-ink, #ffffff); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: opacity 140ms ease-out, transform 120ms ease-out; } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #146c43); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default action button for Copy, Add paper, and inline drawer triggers.",
+      "html": "<button class=\"ds-btn-secondary\">Copy BibTeX</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 10px; border-radius: var(--radius-sm, 5px); border: 1px solid var(--border, #dde2e7); background: var(--surface, #ffffff); color: var(--text, #111318); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: background-color 140ms ease-out, border-color 140ms ease-out, transform 120ms ease-out; } .ds-btn-secondary:hover { background: var(--row-hover, #f3f5f7); border-color: var(--border-strong, #c5cdd6); } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #146c43); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "FTS5 live search field with embedded ⌘K command palette trigger.",
+      "html": "<input class=\"ds-input-search\" type=\"search\" placeholder=\"Search titles, authors, citekeys…\" />",
+      "css": ".ds-input-search { width: 100%; height: 30px; padding: 0 12px; border-radius: var(--radius-sm, 5px); border: 1px solid var(--border, #dde2e7); background: var(--surface, #ffffff); color: var(--text, #111318); font-size: 13px; caret-color: var(--accent, #146c43); transition: border-color 140ms ease-out; } .ds-input-search:focus { outline: none; border-color: var(--accent, #146c43); }"
+    },
+    {
+      "name": "Private Tag Token",
+      "kind": "chip",
+      "refersTo": "tag-token",
+      "description": "Semantic tag token highlighting _private items excluded by clean export rules.",
+      "html": "<span class=\"ds-tag-private\">_private</span>",
+      "css": ".ds-tag-private { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: var(--radius-sm, 5px); border: 1px solid var(--state-local, #9a4a06); background: var(--state-local-bg, #fef3c7); color: var(--state-local, #9a4a06); font-size: 12px; }"
+    },
+    {
+      "name": "Segmented Switch",
+      "kind": "nav",
+      "description": "Connected switcher for Workspace views, Sync boundaries, and Export formats.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-btn is-active\">Cloud (R2)</button><button class=\"ds-seg-btn\">Local Only</button></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 2px; border-radius: var(--radius-sm, 5px); border: 1px solid var(--border, #dde2e7); background: var(--surface, #ffffff); } .ds-seg-btn { border: none; background: transparent; color: var(--muted, #4b5563); padding: 4px 10px; font-size: 12.5px; font-weight: 500; border-radius: 3px; cursor: pointer; } .ds-seg-btn.is-active { background: var(--accent, #146c43); color: var(--accent-ink, #ffffff); }"
+    },
+    {
+      "name": "Live Proof Ledger",
+      "kind": "custom",
+      "description": "Exclusion readout directly above live-formatted BibTeX/Markdown export output.",
+      "html": "<div class=\"ds-ledger\"><span><strong>4</strong> stripped · <strong>1</strong> excluded</span></div>",
+      "css": ".ds-ledger { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: var(--radius-sm, 5px); border: 1px solid var(--border, #dde2e7); background: var(--surface, #ffffff); color: var(--muted, #4b5563); font-size: 12px; font-variant-numeric: tabular-nums; } .ds-ledger strong { color: var(--text, #111318); font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Proof Sheet",
+    "overview": "Quire treats academic reference management like an editorial proof sheet rather than a cluttered desktop database. A cool silver-stone navigation rail frames a bright galley-white paper table and a soft inspection margin where every item's privacy boundary and exact citation export update live as you work.\n\nThe workspace avoids toolbar ribbons, modal popups, and decorative chrome. Metadata stays scannable at a glance—title, authors, year, venue, citekey, and policy pip—while AI stays silent behind a single header toggle until explicitly invited.",
+    "keyCharacteristics": [
+      "High signal-to-noise 3-pane workspace with 1px structural seams and zero nested card cages.",
+      "Invariant semantic color legend where pine green, warm amber, and muted crimson exclusively communicate Sync and AI boundaries.",
+      "Live Proof Margin pairing export rule toggles with an explicit stripped-field exclusion ledger.",
+      "Zero-latency keyboard interactions (⌘K command palette opens and closes in 0ms)."
+    ],
+    "rules": [
+      { "name": "The Invariant Legend Rule", "body": "Color never decorates. Deep pine signals Cloud Synced or primary action, warm amber (#9a4a06 on #fef3c7) signals Local Only / Ollama or _private tags, and muted crimson (#b91c1c on #fee2e2) signals AI Disabled or offline state.", "section": "colors" },
+      { "name": "The Tabular Numerals Rule", "body": "Every year column, item count, and stripped-field ledger number uses font-variant-numeric: tabular-nums so vertical columns never jitter.", "section": "typography" },
+      { "name": "The Single-Boundary Rule", "body": "Never combine a 1px border with a wide drop shadow on cards, and never nest bordered cards inside other bordered cards.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep title, authors, year (tabular-nums), venue, citekey, and policy pip visible in every library row.",
+      "Do use inline drawers or segmented controls instead of modal popups for adding collections, papers, highlights, or switching policies.",
+      "Do keep ⌘K command-palette open/close at 0ms with zero entrance animation."
+    ],
+    "donts": [
+      "Don't place uppercase eyebrow kickers above section headings or use Unicode emojis as UI icons.",
+      "Don't use transition: all or add decorative AI buttons inside library rows.",
+      "Don't draw one-sided accent bars down the edge of rounded containers."
+    ]
+  }
+}
